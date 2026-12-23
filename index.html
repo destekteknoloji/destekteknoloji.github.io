@@ -134,7 +134,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 </style>
 </head>
 <body>
-<nav><div class="w"><b>Fırsat <span>Haritası</span></b><div class="links"><a href="#harita">Harita</a><a href="#il">İl rehberi</a><a href="#nasil">Nasıl çalışır</a><a href="#yol">Sana uygun yol</a><a href="#isletme">İşletmeler için</a><a href="#ag">Girişimci ağı</a><a href="#sss">SSS</a></div><a class="navcta" href="#yol">Bize ulaş</a></div></nav>
+<nav><div class="w"><b>Fırsat <span>Haritası</span></b><div class="links"><a href="#harita">Harita</a><a href="#il">İl rehberi</a><a href="#destekler">Güncel destekler</a><a href="#nasil">Nasıl çalışır</a><a href="#yol">Sana uygun yol</a><a href="#isletme">İşletmeler için</a><a href="#ag">Girişimci ağı</a><a href="#sss">SSS</a></div><a class="navcta" href="#yol">Bize ulaş</a></div></nav>
 
 <header class="hero" id="harita"><div class="w">
  <div>
@@ -176,6 +176,78 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
   </div>
  </div>
 </div></section>
+
+<section id="destekler"><div class="w">
+ <style>
+ .gd-f{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+ .gd-f select,.gd-f label{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+ .gd-f label{display:flex;align-items:center;gap:8px;cursor:pointer}
+ .gd-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:14px}
+ .gd-c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+ .gd-c.uy{border:2px solid var(--y)}
+ .gd-c .k{font-size:13px;color:var(--mute);font-weight:600}
+ .gd-c h3{font-size:19px}
+ .gd-c .t{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:24px;font-weight:800;color:light-dark(#9a6b00,var(--y))}
+ .gd-c .tags{display:flex;flex-wrap:wrap;gap:6px}
+ .gd-c .tags span{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:light-dark(#e6eaf7,#1d2a62)}
+ .gd-c .tags .geri{background:light-dark(#ffe9c7,#4a3510)}
+ .gd-c .tags .kap{background:light-dark(#f4d6d6,#4a1d1d)}
+ .gd-c .tags .ac{background:light-dark(#d4f1dc,#173f26)}
+ .gd-c ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute)}
+ .gd-c .src{font-size:13px;margin-top:auto}
+ .gd-c .uyb{font-size:13px;font-weight:700;color:light-dark(#9a6b00,var(--y))}
+ .gd-n{font-size:14px;color:var(--mute);margin-top:14px}
+ </style>
+ <h2>Güncel destekler: bana uygun mu?</h2>
+ <p class="lead">Türkiye geneli girişimci desteklerini tek ekranda topladık. Durumunu seç; sana uygun olabilecekler sarı çerçeveyle öne çıksın. Hibe mi, geri ödemeli mi, hisse karşılığı yatırım mı: her kartta açıkça yazıyor.</p>
+ <div class="gd-f">
+  <select id="gd-durum" aria-label="Durumun"><option value="">Durumun ne?</option><option value="fikir">Fikrim var, şirketim yok</option><option value="yeni">Yeni kurulmuş işletmem var</option><option value="eski">Yerleşik işletmem var</option></select>
+  <select id="gd-sektor" aria-label="Sektörün"><option value="">Sektörün ne?</option><option value="tek">İmalat, yazılım, bilişim, telekom ya da Ar-Ge</option><option value="diger">Ticaret, hizmet, tarım ya da diğer</option></select>
+  <label><input type="checkbox" id="gd-oncelik"> Kadın, 35 yaş altı, engelli, gazi ya da 1. derece şehit yakınıyım</label>
+ </div>
+ <div class="gd-g" id="gd-g"></div>
+ <p class="gd-n">Bilgiler resmi duyurulara dayanır, tarihleri kartlarda yazar. Tutarlar ve dönemler değişebilir; başvurmadan önce resmi sayfaya bak. Destek alınacağı garanti edilmez. Hangisine uygun olduğundan emin değilsen <a href="#yol">derneğe yaz</a>; ücretsiz bakarız.</p>
+</div></section>
+<script>
+(function(){
+const D=[
+ {id:"kgb-ig",k:"KOSGEB · Girişimci Destek Programı",b:"İş Geliştirme Desteği",t:"2.250.000 TL'ye kadar",tags:[["geri","%80 destek · GERİ ÖDEMELİ"],["","Faiz ve komisyon yok"],["kap","2026 son dönemi 31 Ekim'de kapandı"]],
+  m:["Proje süresi 24 ay; geri ödeme proje bittikten 12 ay sonra başlar","Sadece imalat, telekomünikasyon, bilgisayar programlama, bilişim altyapısı ve bilimsel Ar-Ge","Her ilde en yüksek puanı alan ilk 3 proje, Türkiye genelinde ilk 500 proje destek alır","Öncelikli gruplara (kadın, genç, engelli, gazi, şehit yakını) +250.000 TL"],
+  src:[["KOSGEB duyurusu (12 Ekim 2026)","https://www.kosgeb.gov.tr/site/tr/genel/detay/9499/girisimci-destek-programi-yenilendi-girisimcilere-yeni-destek-modeli"]],
+  uy:(d,s,o)=>s==="tek"&&(d==="fikir"||d==="yeni")},
+ {id:"kgb-faiz",k:"KOSGEB · Girişimci Destek Programı",b:"İş Geliştirme Faiz/Kâr Payı Desteği",t:"1.000.000 TL'ye kadar kredi",tags:[["","Faizin %50'si geri ödemesiz"],["","Kadın ve genç girişimci"]],
+  m:["İşletme sermayesi kredisinin finansman maliyetinin yarısını KOSGEB karşılar; vade en fazla 36 ay","İş Geliştirme Desteği yerine istenebilir; kurul puanı 50 ve üzeri olup sıralamaya giremeyenler de yararlanabilir"],
+  src:[["KOSGEB duyurusu (12 Ekim 2026)","https://www.kosgeb.gov.tr/site/tr/genel/detay/9499/girisimci-destek-programi-yenilendi-girisimcilere-yeni-destek-modeli"]],
+  uy:(d,s,o)=>o&&s==="tek"&&(d==="fikir"||d==="yeni")},
+ {id:"kgb-ik",k:"KOSGEB · Girişimci Destek Programı",b:"İş Kurma Desteği",t:"Geri ödemesiz",tags:[["ac","Sürekli başvuru"],["","Hibe"]],
+  m:["Performans Desteği: 8 brüt asgari ücrete kadar; girişimcisi kadın, genç, engelli, gazi ya da şehit yakını olan işletmelere","Platform Giderleri Desteği: Bakanlığın \"Dijital Şirket\" tanımına uyan işletmelerin platform kayıt ücreti (tutarı duyuruda belirtilmemiş)"],
+  src:[["KOSGEB duyurusu (12 Ekim 2026)","https://www.kosgeb.gov.tr/site/tr/genel/detay/9499/girisimci-destek-programi-yenilendi-girisimcilere-yeni-destek-modeli"]],
+  uy:(d,s,o)=>(d==="fikir"||d==="yeni")&&o},
+ {id:"bigg",k:"TÜBİTAK · 1812 BiGG Yatırım",b:"Teknoloji fikrine tohum öncesi yatırım",t:"1.350.000 TL yatırım",tags:[["geri","HİBE DEĞİL · %3 hisse karşılığı"],["kap","2026-2 çağrısı kapandı"]],
+  m:["Önce bir uygulayıcı kuruluşun hızlandırma programına iş fikriyle başvurulur (Aşama 1)","Mükemmeliyet Mührü alan girişimciye TÜBİTAK BiGG Fonu yatırım yapar (2026-1 çağrısında %3 hisse karşılığı 1.350.000 TL)","Teknoloji ve yenilik odaklı iş fikirleri içindir"],
+  src:[["TÜBİTAK 2026-1 çağrı duyurusu","https://tubitak.gov.tr/tr/duyuru/1812-yatirim-tabanli-girisimcilik-destek-programi-2026-1-tohum-oncesi-yatirim-cagrisi-basvuruya-acildi"],["TÜBİTAK 2026-2 çağrısı","https://tubitak.gov.tr/tr/duyuru/turkiyenin-ilk-yatirim-tabanli-girisimcilik-destek-programi-olan-bigg-yatirim-programinin-2026-2-cagrisi-acildi"]],
+  uy:(d,s,o)=>d==="fikir"&&s==="tek"},
+ {id:"ajans",k:"İlindeki kalkınma ajansı",b:"Teknik destek, fizibilite ve mali destek programları",t:"İle ve döneme göre değişir",tags:[["","Çoğu hizmet alımı, nakit değil"],["","Yatırım Destek Ofisi ücretsiz bilgi verir"]],
+  m:["26 kalkınma ajansı kendi bölgesinde dönemsel programlar açar","Bazıları faizsiz kredi, bazıları danışmanlık ve eğitim hizmetidir","İlinin ajansını ve güncel programını yukarıdaki il rehberinde bulabilirsin"],
+  src:[["İl rehberine git","#harita"]],
+  uy:(d,s,o)=>d==="yeni"||d==="eski"||s==="diger"},
+ {id:"tesvik",k:"Sanayi ve Teknoloji Bakanlığı",b:"Yatırım teşvik belgesi",t:"İlin teşvik bölgesine göre",tags:[["","Vergi indirimi, SGK primi, KDV istisnası vb."]],
+  m:["9903 sayılı Cumhurbaşkanı Kararı'na göre iller 6 bölgeye ayrılır; 6. bölge en yüksek destek grubudur","Makine ve tesis yatırımı yapacak işletmeler içindir; asgari yatırım tutarı şartı vardır"],
+  src:[["İlinin bölgesi: il rehberi","#harita"]],
+  uy:(d,s,o)=>d==="eski"||d==="yeni"}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function ciz(){
+ const d=$("gd-durum").value,s=$("gd-sektor").value,o=$("gd-oncelik").checked,sec=!!(d||s||o);
+ const L=D.map(x=>({x,u:sec&&x.uy(d,s,o)})).sort((a,b)=>b.u-a.u);
+ $("gd-g").innerHTML=L.map(({x,u})=>`<div class="gd-c${u?' uy':''}">${u?'<div class="uyb">★ Sana uygun olabilir</div>':''}<div class="k">${esc(x.k)}</div><h3>${esc(x.b)}</h3><div class="t">${esc(x.t)}</div><div class="tags">${x.tags.map(([c,v])=>`<span class="${c}">${esc(v)}</span>`).join('')}</div><ul>${x.m.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><div class="src">${x.src.map(([a,h])=>`<a href="${h}"${h[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a)} ↗</a>`).join(' · ')}</div></div>`).join('');
+}
+["gd-durum","gd-sektor","gd-oncelik"].forEach(i=>$(i).addEventListener('change',ciz));
+ciz();
+})();
+</script>
+
 
 <section id="nasil"><div class="w">
  <h2>Nasıl çalışır?</h2>
