@@ -299,7 +299,7 @@ ciz();
 <script>
 {
 const ORDER=[[1, "adana", "Adana", 1], [2, "adiyaman", "Adıyaman", 2], [3, "afyonkarahisar", "Afyonkarahisar", 3], [4, "agri", "Ağrı", 4], [5, "aksaray", "Aksaray", 68], [6, "amasya", "Amasya", 5], [7, "ankara", "Ankara", 6], [8, "antalya", "Antalya", 7], [9, "ardahan", "Ardahan", 75], [10, "artvin", "Artvin", 8], [11, "aydin", "Aydın", 9], [12, "balikesir", "Balıkesir", 10], [13, "bartin", "Bartın", 74], [14, "batman", "Batman", 72], [15, "bayburt", "Bayburt", 69], [16, "bilecik", "Bilecik", 11], [17, "bingol", "Bingöl", 12], [18, "bitlis", "Bitlis", 13], [19, "bolu", "Bolu", 14], [20, "burdur", "Burdur", 15], [21, "bursa", "Bursa", 16], [22, "canakkale", "Çanakkale", 17], [23, "cankiri", "Çankırı", 18], [24, "corum", "Çorum", 19], [25, "denizli", "Denizli", 20], [26, "diyarbakir", "Diyarbakır", 21], [27, "duzce", "Düzce", 81], [28, "edirne", "Edirne", 22], [29, "elazig", "Elazığ", 23], [30, "erzincan", "Erzincan", 24], [31, "erzurum", "Erzurum", 25], [32, "eskisehir", "Eskişehir", 26], [33, "gaziantep", "Gaziantep", 27], [34, "giresun", "Giresun", 28], [35, "gumushane", "Gümüşhane", 29], [36, "hakkari", "Hakkâri", 30], [37, "hatay", "Hatay", 31], [38, "igdir", "Iğdır", 76], [39, "isparta", "Isparta", 32], [40, "istanbul", "İstanbul", 34], [41, "izmir", "İzmir", 35], [42, "kahramanmaras", "Kahramanmaraş", 46], [43, "karabuk", "Karabük", 78], [44, "karaman", "Karaman", 70], [45, "kars", "Kars", 36], [46, "kastamonu", "Kastamonu", 37], [47, "kayseri", "Kayseri", 38], [48, "kirikkale", "Kırıkkale", 71], [49, "kirklareli", "Kırklareli", 39], [50, "kirsehir", "Kırşehir", 40], [51, "kilis", "Kilis", 79], [52, "kocaeli", "Kocaeli", 41], [53, "konya", "Konya", 42], [54, "kutahya", "Kütahya", 43], [55, "malatya", "Malatya", 44], [56, "manisa", "Manisa", 45], [57, "mardin", "Mardin", 47], [58, "mersin", "Mersin", 33], [59, "mugla", "Muğla", 48], [60, "mus", "Muş", 49], [61, "nevsehir", "Nevşehir", 50], [62, "nigde", "Niğde", 51], [63, "ordu", "Ordu", 52], [64, "osmaniye", "Osmaniye", 80], [65, "rize", "Rize", 53], [66, "sakarya", "Sakarya", 54], [67, "samsun", "Samsun", 55], [68, "siirt", "Siirt", 56], [69, "sinop", "Sinop", 57], [70, "sivas", "Sivas", 58], [71, "sanliurfa", "Şanlıurfa", 63], [72, "sirnak", "Şırnak", 73], [73, "tekirdag", "Tekirdağ", 59], [74, "tokat", "Tokat", 60], [75, "trabzon", "Trabzon", 61], [76, "tunceli", "Tunceli", 62], [77, "usak", "Uşak", 64], [78, "van", "Van", 65], [79, "yalova", "Yalova", 77], [80, "yozgat", "Yozgat", 66], [81, "zonguldak", "Zonguldak", 67]];
-const UPD="27 Aralık 2026";
+const UPD="29 Aralık 2026";
 /* Her akşam yeni il bu listeye eklenir. */
 const GENEL={
  kosgeb:{b:"KOSGEB",t:"Önce girişimcilik eğitimini al, sonra Girişimci Destek Programı kapsamında iş geliştirme desteğine başvur. Güncel tutar ve dönemler KOSGEB'de.",k:[["kosgeb.gov.tr","https://www.kosgeb.gov.tr"]]},
@@ -368,30 +368,42 @@ const ILLER={
   "dijital"]},
  /*YENI_IL*/
 };
+/* 81 il temel rehber: teşvik bölgesi (9903 sayılı Karar) ve kalkınma ajansı. Ayrıntılı rehberi (ILLER) olan ilde o gösterilir. */
+const BOLGE={"1": "ankara antalya bursa eskisehir istanbul izmir kocaeli mugla", "2": "aydin balikesir bolu canakkale denizli edirne kayseri konya manisa mersin sakarya tekirdag yalova", "3": "adana bilecik burdur duzce gaziantep isparta karabuk karaman kirikkale kirklareli kutahya nevsehir rize samsun trabzon usak zonguldak", "4": "afyonkarahisar aksaray amasya artvin corum elazig erzincan kastamonu kirsehir malatya sivas", "5": "bartin bayburt cankiri erzurum giresun hatay kahramanmaras kilis nigde ordu osmaniye sinop tokat tunceli yozgat", "6": "adiyaman agri ardahan batman bingol bitlis diyarbakir gumushane hakkari igdir kars mardin mus siirt sanliurfa sirnak van"};
+const AJANS=[["Ahiler Kalkınma Ajansı (AHİKA)", "www.ahika.gov.tr", "aksaray kirikkale kirsehir nigde nevsehir"], ["Ankara Kalkınma Ajansı", "ankaraka.org.tr", "ankara"], ["Batı Akdeniz Kalkınma Ajansı (BAKA)", "www.baka.gov.tr", "antalya burdur isparta"], ["Batı Karadeniz Kalkınma Ajansı (BAKKA)", "www.bakka.gov.tr", "bartin karabuk zonguldak"], ["Bursa Eskişehir Bilecik Kalkınma Ajansı (BEBKA)", "bebka.org.tr", "bilecik bursa eskisehir"], ["Çukurova Kalkınma Ajansı (ÇKA)", "www.cka.org.tr", "adana mersin"], ["Doğu Akdeniz Kalkınma Ajansı (DOĞAKA)", "www.dogaka.gov.tr", "hatay kahramanmaras osmaniye"], ["Doğu Anadolu Kalkınma Ajansı (DAKA)", "www.daka.org.tr", "bitlis hakkari mus van"], ["Doğu Karadeniz Kalkınma Ajansı (DOKA)", "ka.gov.tr", "artvin giresun gumushane ordu rize trabzon"], ["Doğu Marmara Kalkınma Ajansı (MARKA)", "marka.org.tr", "bolu duzce kocaeli sakarya yalova"], ["Dicle Kalkınma Ajansı (DİKA)", "www.dika.org.tr", "batman mardin sirnak siirt"], ["Fırat Kalkınma Ajansı (FKA)", "fka.gov.tr", "bingol elazig malatya tunceli"], ["Güney Ege Kalkınma Ajansı (GEKA)", "geka.gov.tr", "aydin denizli mugla"], ["Güney Marmara Kalkınma Ajansı (GMKA)", "www.gmka.gov.tr", "balikesir canakkale"], ["İpekyolu Kalkınma Ajansı (İKA)", "ika.org.tr", "adiyaman gaziantep kilis"], ["İstanbul Kalkınma Ajansı (İSTKA)", "www.istka.org.tr", "istanbul"], ["İzmir Kalkınma Ajansı (İZKA)", "izka.org.tr", "izmir"], ["Karacadağ Kalkınma Ajansı", "www.karacadag.gov.tr", "diyarbakir sanliurfa"], ["Kuzey Anadolu Kalkınma Ajansı (KUZKA)", "www.kuzka.gov.tr", "cankiri kastamonu sinop"], ["Kuzeydoğu Anadolu Kalkınma Ajansı (KUDAKA)", "kudaka.gov.tr", "bayburt erzincan erzurum"], ["Zafer Kalkınma Ajansı", "www.zafer.gov.tr", "afyonkarahisar kutahya manisa usak"], ["Mevlana Kalkınma Ajansı (MEVKA)", "www.mevka.org.tr", "karaman konya"], ["Orta Anadolu Kalkınma Ajansı (ORAN)", "www.oran.org.tr", "kayseri sivas yozgat"], ["Orta Karadeniz Kalkınma Ajansı (OKA)", "oka.gov.tr", "amasya corum samsun tokat"], ["Serhat Kalkınma Ajansı (SERKA)", "www.serka.gov.tr", "agri ardahan igdir kars"], ["Trakya Kalkınma Ajansı", "www.trakyaka.org.tr", "edirne kirklareli tekirdag"]];
+const temel=id=>{const b=Object.keys(BOLGE).find(k=>BOLGE[k].split(" ").includes(id)),a=AJANS.find(x=>x[2].split(" ").includes(id));return[
+ {b:`Teşvikte ${b}. bölge`,t:`9903 sayılı Karar'a göre bu il, 6 bölgelik yatırım teşvik haritasında ${b}. bölgede.${b=="6"?" 6. bölge en yüksek destek grubudur.":""} Makine ya da tesis yatırımı yapmadan önce şartlarını sor.`,k:[["9903 bölge listesi","https://www.alomaliye.com/2021/11/01/yatirim-tesvik-uygulamalarinda-bolgeler/"]]},
+ {b:a[0],t:"Bu ilin kalkınma ajansı. Açık programlarını sitesinden takip et; Yatırım Destek Ofisi'ne danışmak ücretsizdir.",k:[[a[1],"https://"+a[1]]]},
+ "kosgeb",
+ {b:"Teknokent, TEKMER ve TÜBİTAK BiGG",t:"Teknoloji fikrin varsa ilindeki üniversitenin teknoloji transfer ofisine sor: kuluçka, mentorluk ve BiGG başvurusu için yol gösterirler. Bu ildeki merkezin adı ayrıntılı rehberde yazacak.",k:[["TÜBİTAK BiGG duyurusu","https://tubitak.gov.tr/tr/duyuru/turkiyenin-ilk-yatirim-tabanli-girisimcilik-destek-programi-olan-bigg-yatirim-programinin-2026-2-cagrisi-acildi"]]},
+ "dijital"]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byId=Object.fromEntries(ORDER.map(o=>[o[1],o]));
 const done=ORDER.filter(o=>ILLER[o[1]]);
 const next=ORDER.find(o=>!ILLER[o[1]]);
 $('upd').textContent=UPD;
-$('progt').textContent=`${done.length}/81 il hazır`+(next?` · Sıradaki: ${next[2]}`:'');
+$('progt').textContent=`81 ilde temel rehber · ${done.length} ilde ayrıntılı rehber`+(next?` · Sıradaki: ${next[2]}`:'');
 $('progb').style.width=(done.length/81*100)+'%';
 $('sel').innerHTML='<option value="">İlini seç (81 il)</option>'+ORDER.map(o=>`<option value="${o[1]}">${esc(o[2])}${ILLER[o[1]]?' ✓':''}</option>`).join('');
 for(const o of ORDER){const p=$('p-'+o[1]);if(!p)continue;if(ILLER[o[1]])p.classList.add('on');else if(next&&o[1]==next[1])p.classList.add('next');
  p.addEventListener('click',()=>show(o[1],0,true));}
 let cur=null,want=0;
+/* Metinde "son başvuru 24 Aralık 2026" gibi geçmiş bir tarih varsa kartta kendiliğinden uyarı çıkar. */
+const AYLAR=["ocak","şubat","mart","nisan","mayıs","haziran","temmuz","ağustos","eylül","ekim","kasım","aralık"];
+function gecti(t){const m=/son (?:başvuru|gün) (\d{1,2}) ([a-zçğıöşü]+) (\d{4})/i.exec(t.toLocaleLowerCase("tr"));if(!m)return false;const a=AYLAR.indexOf(m[2]);return a>=0&&new Date(+m[3],a,+m[1],23,59,59)<new Date()}
 function door(d,i){if(typeof d==='string')d=GENEL[d];
- return `<div class="door${want==i+1?' hi':''}" id="kapi-${i+1}"><div class="n">${i+1}</div><h3>${esc(d.b)}</h3><p>${esc(d.t)}</p><div class="src">${d.k.map(([n,u])=>`<a href="${esc(u)}">${esc(n)} ↗</a>`).join('')}</div></div>`}
+ return `<div class="door${want==i+1?' hi':''}" id="kapi-${i+1}"><div class="n">${i+1}</div><h3>${esc(d.b)}</h3>${gecti(d.t)?'<p><b>Bu başvurunun süresi doldu.</b> Yeni dönem için ajansın sitesine bak.</p>':''}<p>${esc(d.t)}</p><div class="src">${d.k.map(([n,u])=>`<a href="${esc(u)}">${esc(n)} ↗</a>`).join('')}</div></div>`}
 function show(id,d,jump){const o=byId[id];if(!o)return;cur=id;if(d!==undefined)want=d;
  document.querySelectorAll('#map path.sel').forEach(p=>p.classList.remove('sel'));$('p-'+id)?.classList.add('sel');$('sel').value=id;
  const il=ILLER[id];
  let h=`<div class="ilhead"><h2>${esc(o[2])}</h2><span class="plate">${String(o[3]).padStart(2,'0')}</span><span style="color:var(--mute)">Seride ${o[0]}/81</span></div>`;
  if(il){h+=`<p class="lead">Fikrini hayata geçirmek ya da işletmeni büyütmek için bu ilde çalabileceğin beş kapı. Her bilginin kaynağı kartın altında.</p><div class="doors">${il.kap.map(door).join('')}</div>`}
- else{const kalan=o[0]-done.length;h+=`<p class="lead">${esc(o[2])} rehberi henüz hazır değil. Seri alfabetik ilerliyor; ${kalan<=1?'bu il sıradaki':`önünde ${kalan-1} il var`}. Kaçırmamak için Instagram'da takip et.</p><div class="doors">${door('kosgeb',0)}${door('dijital',1)}</div><div class="wait">Her ilde geçerli kapılar yukarıda. İline özel teşvik bölgesi, kalkınma ajansı ve teknokent bilgisi bölüm yayınlanınca burada olacak. <a href="https://www.instagram.com/bitlisteknolojidernegi/">@bitlisteknolojidernegi ↗</a></div>`}
+ else{const kalan=o[0]-done.length;h+=`<p class="lead">${esc(o[2])} için temel rehber: çalabileceğin beş kapı, kaynağıyla.</p><div class="doors">${temel(id).map(door).join('')}</div><div class="wait">Bu ilin ayrıntılı rehberi (açık ajans çağrıları, teknokentin adı, yerel yatırım konuları) seride sırası gelince eklenecek; ${kalan<=1?'sıradaki il bu':`önünde ${kalan-1} il var`}. <a href="https://www.instagram.com/bitlisteknolojidernegi/">@bitlisteknolojidernegi ↗</a></div>`}
  $('ilbox').innerHTML=h;
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(jump)$('il').scrollIntoView();
- if(want&&il){$('kapi-'+want)?.scrollIntoView({block:'center'})}}
+ if(want){$('kapi-'+want)?.scrollIntoView({block:'center'})}}
 $('ask').addEventListener('submit',e=>{e.preventDefault();if($('sel').value)show($('sel').value,undefined,true)});
 $('sel').addEventListener('change',()=>{if($('sel').value)show($('sel').value,undefined,false)});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));want=+b.dataset.d;show(cur||done[0][1],want,true)});
@@ -426,7 +438,7 @@ function wcalc(){
  const o=byId[W.il];const ad=o?o[2]:'';const hazir=o&&ILLER[o[1]];const S=[];
  const ilLink=o?`<a href="#${o[1]}" data-il="${o[1]}">${esc(ad)} rehberine</a>`:'il rehberine';
  const n=W.need;
- if(n.has('para')||n.has('kredi'))S.push(`${ilLink} bak: teşvik bölgesi, kalkınma ajansı ve KOSGEB kapıları kaynaklarıyla orada.${o&&!hazir?' (Bu ilin rehberi seride henüz sırada; her ilde geçerli KOSGEB kapısı şimdiden var.)':''}`);
+ if(n.has('para')||n.has('kredi'))S.push(`${ilLink} bak: teşvik bölgesi, kalkınma ajansı ve KOSGEB kapıları kaynaklarıyla orada.${o&&!hazir?' (Bu ilin temel rehberi hazır; açık çağrıların ayrıntısı seride sırası gelince eklenecek.)':''}`);
  if(n.has('para'))S.push('KOSGEB girişimcilik eğitimini tamamla; Girişimci Destek Programı başvurusu bu eğitimden sonra açılır.');
  if(n.has('ekip')||n.has('proje')||n.has('test')||n.has('fikir2'))S.push('Girişimci ağımıza katıl: ekip arkadaşı bul, fikrini başkalarıyla test et.');
  if(n.has('ofis'))S.push(`İlindeki TEKMER ya da teknokenti incele${hazir?' (rehberde 4. kapı)':''}; mentorluk ve kuluçka programları orada.`);
